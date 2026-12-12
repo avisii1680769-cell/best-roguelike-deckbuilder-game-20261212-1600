@@ -1,0 +1,3 @@
+let context;export let muted=false;
+export function mute(){muted=!muted;return muted;}
+export function sound(kind){if(muted)return;try{context??=new (window.AudioContext||window.webkitAudioContext)();if(context.state==='suspended')context.resume();const o=context.createOscillator(),g=context.createGain();o.connect(g);g.connect(context.destination);const t=context.currentTime;const f={card:440,hit:95,block:240,coin:980,heal:620,boss:65,draw:320}[kind]||390;o.type=kind==='hit'?'triangle':'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(kind==='heal'?1.8:.45),t+.16);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.start(t);o.stop(t+.23);}catch{/* Audio is optional if a browser has no synth. */}}
